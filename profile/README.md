@@ -2,43 +2,37 @@
 
 # Zenvara
 
-### Orchestration you can reason about.
+### Describe the automation. Zenvara builds it.
 
-*Clarity through truth.*
+**62 connectors · 54 MCP tools · one calm system**
 
-**52 operators · 65 MCP tools · One calm system.**
+[Website](https://zenvara.ai) · [Documentation](https://docs.zenvara.ai) · [Releases](https://github.com/zenvara-platform/server/releases)
 
 </div>
 
 ---
 
-Zenvara is an **AI-native automation platform**. It runs pipelines defined in YAML — as a single binary, on-premise — and treats every connector, every database, and every LLM call as the same kind of step.
+Zenvara is an AI-native automation platform. Tell the chat what you want automated and it writes the pipeline, or write it yourself as YAML. Either way it is compiled and checked before anything runs, and it rolls back its own writes if a step fails. It ships as a single binary for your own servers, or runs on Zenvara Cloud.
 
-It's one platform for three jobs that companies usually buy three platforms for:
+If it has an API, a database, files, a queue or a mailbox, Zenvara can automate it: 62 native connectors, plus discovery that turns any OpenAPI, WSDL or GraphQL spec into callable actions without writing code.
 
-- **Data integration** — ETL, joins, deltas, pagination, retries
-- **Service integration** — HTTP, SOAP/WSDL, GraphQL, SFTP, S3, Kafka, and every major SQL & NoSQL database
-- **AI workflows** — Claude, ChatGPT, and Gemini as native pipeline steps
+## What sets it apart
 
-Pipelines are written in YAML, but they are **compiled** to a typed AST before they run. Mistakes surface at validation, not at 3 a.m. Every write operator carries a compensating action, so failed runs roll themselves back. Every flow, call, and decision is logged and queryable.
+- **AI agents that work as a team.** Several agents share a chat room, work in parallel, message each other and wait for each other's answers. People can edit the same flow with them, live.
+- **Your passwords stay yours.** When an agent needs a credential, it sends a one-time link. You type the secret in your own browser, and it never reaches the transcript, the model or a log.
+- **AI that costs nothing at run time.** The AI drafts the flow; the published flow runs as a checked pipeline with no tokens per run. While you build, the assistant starts on the cheapest model and only escalates when it has to. Or keep everything local with Ollama, LM Studio, vLLM or llama.cpp.
+- **Managed like software.** Tests for your flows, branches, promotion, revert, backups and a full audit trail.
+- **54 MCP tools over the whole platform.** Connect Claude or any MCP client and an agent can build, run, inspect and fix flows, not just trigger them.
 
-It ships as a single binary. No JVM. No Python. No cluster required.
+## Repositories
 
-## What makes it different
-
-| | |
+| Repository | What is in it |
 |---|---|
-| **AI as a pipeline step** | Claude, ChatGPT, and Gemini are first-class operators — not plugins or wrappers. |
-| **Compiled, validated YAML** | Type-checked references, expressions, and operator inputs *before* invocation. |
-| **Built-in rollback** | Saga compensation per operator — successful writes know how to undo themselves on later failure. |
-| **Stateful pipelines** | Cursors, deltas, and persisted variables work out of the box. No external database needed. |
-| **Native MCP server** | The platform exposes itself to AI agents through 65 tools — discover, invoke, manage, and reason about every flow. |
-| **Self-introspecting** | Annotations, context, and audit trails are part of the architecture, not bolted on. |
+| [server](https://github.com/zenvara-platform/server) | Releases, installers and issue tracker for the Zenvara server |
+| [examples](https://github.com/zenvara-platform/examples) | Working flows, folios, skills and templates, each with a plain-language note (MIT) |
+| [sdk](https://github.com/zenvara-platform/sdk) | Build your own connectors in F# or C# (MIT) |
+| [cli](https://github.com/zenvara-platform/cli) | `zen`, the command-line tool to install, run and operate Zenvara |
 
----
+## How it compares
 
-<div align="center">
-
-*Define. Compile. Invoke.*
-
-</div>
+We publish the comparisons ourselves, including the rows where the other tool wins: [n8n](https://zenvara.ai/compare/n8n) · [Apache Airflow](https://zenvara.ai/compare/airflow) · [Kestra](https://zenvara.ai/compare/kestra) · [MuleSoft](https://zenvara.ai/compare/mulesoft) · [Make](https://zenvara.ai/compare/make)
